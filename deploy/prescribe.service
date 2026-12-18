@@ -1,0 +1,21 @@
+[Unit]
+Description=Prescribe.site preview
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=prescribe
+Group=prescribe
+WorkingDirectory=/var/www/prescribe
+EnvironmentFile=/etc/prescribe/preview.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100
+Restart=on-failure
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

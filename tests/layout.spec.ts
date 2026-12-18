@@ -1,0 +1,107 @@
+import { test, expect, type Page } from "@playwright/test";
+
+async function login(page: Page) {
+  await page.goto("/"); await page.getByRole("button", { name: "Login", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Welcome back." });
+  await dialog.getByRole("textbox", { name: "Email or doctor ID" }).fill("layout-doctor");
+  await dialog.getByLabel("Password", { exact: true }).fill("demo");
+  await dialog.getByRole("button", { name: "Login", exact: true }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  page.on("dialog", dialog => dialog.accept());
+}
+
+test("resizable consultation panels preserve text, layout, focus modes and sidebar width", async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 1000 }); await login(page);
+  await page.goto("/dashboard/prescriptions/new");
+  await page.getByRole("textbox", { name: "Patient name *", exact: true }).fill("Layout patient");
+  await page.getByRole("textbox", { name: "Diagnosis", exact: true }).fill("Keep my consultation text");
+  const divider = page.getByRole("separator", { name: "Resize workspace panels", exact: true });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const bounds = (await divider.boundingBox())!;
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + 100); await page.mouse.down(); await page.mouse.move(bounds.x + 110, bounds.y + 100, { steps: 12 }); await page.mouse.up();
+  expect(Number(await divider.getAttribute("aria-valuenow"))).toBeGreaterThan(55);
+  await divider.focus(); await page.keyboard.press("Home"); await expect(divider).toHaveAttribute("aria-valuenow", "30");
+  await divider.press("End"); await expect(divider).toHaveAttribute("aria-valuenow", "70");
+  await divider.press("ArrowLeft"); await expect(divider).toHaveAttribute("aria-valuenow", "68");
+  const clinical = page.getByRole("region", { name: "Clinical notes", exact: true });
+  await clinical.getByRole("button", { name: "Minimize clinical notes", exact: true }).click();
+  await expect(clinical.getByRole("button", { name: "Restore clinical notes", exact: true })).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("textbox", { name: "Diagnosis", exact: true })).toBeHidden();
+  await clinical.getByRole("button", { name: "Restore clinical notes", exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "Diagnosis", exact: true })).toHaveValue("Keep my consultation text");
+  await clinical.getByRole("button", { name: "Enlarge clinical notes", exact: true }).click();
+  const height = clinical.getByRole("separator", { name: "Resize clinical notes height", exact: true });
+  await expect(height).toHaveAttribute("aria-valuenow", "640");
+  await height.press("ArrowUp"); await expect(height).toHaveAttribute("aria-valuenow", "600");
+  await expect.poll(() => clinical.locator(".panel-body").evaluate(el => el.clientHeight)).toBe(600);
+  await height.scrollIntoViewIfNeeded();
+  const handle = (await height.boundingBox())!; await page.mouse.move(handle.x + handle.width / 2, handle.y + 10); await page.mouse.down(); await page.mouse.move(handle.x + handle.width / 2, handle.y - 90, { steps: 8 }); await page.mouse.up();
+  await expect(height).toHaveAttribute("aria-valuenow", "500");
+  await page.getByRole("button", { name: "Focus live preview", exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "Patient name *", exact: true })).toBeHidden();
+  await page.getByRole("button", { name: "Focus write prescription", exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "Patient name *", exact: true })).toHaveValue("Layout patient");
+  await page.getByRole("button", { name: "Split view", exact: true }).click();
+  const sidebar = page.getByRole("separator", { name: "Resize sidebar", exact: true }); await sidebar.press("End"); await expect(sidebar).toHaveAttribute("aria-valuenow", "340");
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("doctors.layout.prescription.clinical") || "null")?.height)).toBe(500);
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("doctors.sidebar.width"))).toBe("340");
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("doctors.layout.prescription.split") || "null")?.ratio)).toBe(68);
+  await page.reload(); await expect(divider).toHaveAttribute("aria-valuenow", "68"); await expect(height).toHaveAttribute("aria-valuenow", "500"); await expect(sidebar).toHaveAttribute("aria-valuenow", "340");
+  await page.getByRole("button", { name: "Reset layout", exact: true }).click(); await expect(divider).toHaveAttribute("aria-valuenow", "52");
+  await expect(clinical.getByRole("button", { name: "Enlarge clinical notes", exact: true })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Diagnosis", exact: true })).toHaveValue("Keep my consultation text");
+  await page.screenshot({ path: "artifacts/adjustable-prescription.png", fullPage: true });
+  await page.goto("/dashboard/templates");
+  await page.getByRole("button", { name: "Focus template preview", exact: true }).click(); await expect(page.getByRole("textbox", { name: "Template name", exact: true })).toBeHidden();
+  await page.getByRole("button", { name: "Split view", exact: true }).click(); await expect(page.getByRole("textbox", { name: "Template name", exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("adjustable layouts stay usable on mobile and honor reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); await login(page); await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/dashboard/prescriptions/new");
+  await page.getByRole("textbox", { name: "Patient name *", exact: true }).fill("Mobile layout patient");
+  await page.getByRole("button", { name: "Live preview", exact: true }).click(); await expect(page.getByRole("article", { name: "Prescription for Mobile layout patient", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Write prescription", exact: true }).click(); await expect(page.getByRole("textbox", { name: "Patient name *", exact: true })).toHaveValue("Mobile layout patient");
+  const minimize = page.getByRole("button", { name: "Minimize patient details", exact: true }); await minimize.click();
+  await expect(page.getByRole("textbox", { name: "Patient name *", exact: true })).toBeHidden();
+  const duration = await page.locator(".panel-reveal").first().evaluate(el => getComputedStyle(el).transitionDuration.split(",").map(value => Number.parseFloat(value)));
+  expect(duration.every(value => value < .01)).toBe(true);
+  await page.getByRole("button", { name: "Reset workspace layout", exact: true }).click(); await expect(page.getByRole("textbox", { name: "Patient name *", exact: true })).toBeVisible();
+  await page.getByRole("textbox", { name: "Patient name *", exact: true }).fill("");
+  await page.getByRole("button", { name: "Minimize patient details", exact: true }).click();
+  await page.getByRole("button", { name: "Live preview", exact: true }).click();
+  await page.getByRole("button", { name: "Save & Print", exact: true }).first().click();
+  await expect(page.getByRole("textbox", { name: "Patient name *", exact: true })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "Add the patient’s name" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "artifacts/adjustable-mobile.png", fullPage: true });
+  await page.goto("/dashboard/templates"); await page.getByRole("button", { name: "Template preview", exact: true }).click(); await expect(page.getByRole("region", { name: "Template document", exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("consultation panes end together and A4 paper is distinct from its artboard", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 }); await login(page);
+  await page.goto("/dashboard/prescriptions/new");
+  await page.evaluate(() => window.scrollTo(0, document.querySelector(".adjustable-grid")!.getBoundingClientRect().top + scrollY - 60));
+  const left = page.locator(".adjustable-left"), right = page.locator(".adjustable-right");
+  const leftBox = (await left.boundingBox())!, rightBox = (await right.boundingBox())!;
+  expect(Math.abs(leftBox.height - rightBox.height)).toBeLessThan(2);
+  const footer = page.locator(".prescription-preview-column > div").last();
+  const footerBox = (await footer.boundingBox())!;
+  expect(Math.abs(footerBox.y + footerBox.height - (rightBox.y + rightBox.height))).toBeLessThan(2);
+  await left.evaluate(el => { el.scrollTop = el.scrollHeight; });
+  await expect(page.getByRole("button", { name: "Save prescription", exact: true })).toBeInViewport();
+  expect((await right.boundingBox())!.y).toBe(rightBox.y);
+  const artboard = page.locator(".prescription-artboard").first();
+  await expect(artboard.getByText("A4 · 210 × 297 mm", { exact: true })).toBeVisible();
+  expect(await artboard.evaluate(el => getComputedStyle(el).backgroundImage)).toContain("repeating-linear-gradient");
+  const sheet = page.locator(".prescription-sheet").first(); const paper = page.getByRole("article", { name: "Prescription for patient", exact: true });
+  await expect.poll(async () => (await sheet.boundingBox())!.width).toBeGreaterThan(200);
+  const dimensions = (await sheet.boundingBox())!;
+  expect(dimensions.height / dimensions.width).toBeCloseTo(297 / 210, 2);
+  expect(await paper.evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 255, 255)");
+  await page.screenshot({ path: "artifacts/a4-workspace.png", fullPage: true });
+  await page.getByRole("button", { name: "Focus live preview", exact: true }).click();
+  await page.screenshot({ path: "artifacts/a4-focused-preview.png", fullPage: true });
+});

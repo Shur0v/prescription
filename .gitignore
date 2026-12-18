@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.next-preview/
+.next-work/
+out/
+data/
+test-results/
+playwright-report/
+tmp/
+*.tsbuildinfo
+.env*
+!.env.example
+artifacts/
+next-env.d.ts
