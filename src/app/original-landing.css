@@ -1421,6 +1421,7 @@
     @apply [color:rgba(17,_17,_17,_0.45)];
   }
   :where(.original-landing) .hero-3-content .hero-video {
+    @apply [display:inline-block];
     @apply [width:130px];
     @apply [height:87px];
     @apply [border-radius:25px];
