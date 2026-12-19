@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "swiper/css";
+import "./original-landing.css";
 import { WorkspaceProvider } from "@/components/workspace/provider";
 
 export const metadata: Metadata = {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Brand } from "@/components/brand";
 import { Modal } from "@/components/ui";
@@ -11,13 +11,21 @@ export function AuthDialog({ mode, onClose, onSwitch }: { mode: "login" | "regis
   const router = useRouter();
   const { loadWorkspace } = useWorkspace();
   const [requiresRotation, setRequiresRotation] = useState(false);
+  const [verifiedPassword, setVerifiedPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  useEffect(() => {
+    if (mode === null) {
+      setVerifiedPassword("");
+      setRequiresRotation(false);
+      setError("");
+    }
+  }, [mode]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const credentials = requiresRotation
-      ? { action: "rotate", password: data.get("password"), next: data.get("next") }
+      ? { action: "rotate", password: verifiedPassword, next: data.get("next") }
       : { login: data.get("login"), password: data.get("password") };
     setBusy(true);
     setError("");
@@ -25,8 +33,13 @@ export function AuthDialog({ mode, onClose, onSwitch }: { mode: "login" | "regis
       const response = await fetch("/api/preview/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(credentials) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Could not sign in.");
-      if (result.mustRotate) { setRequiresRotation(true); return; }
+      if (result.mustRotate) {
+        setVerifiedPassword(String(data.get("password")));
+        setRequiresRotation(true);
+        return;
+      }
       await loadWorkspace();
+      setVerifiedPassword("");
       setRequiresRotation(false);
       onClose();
       router.push("/dashboard");
@@ -39,7 +52,7 @@ export function AuthDialog({ mode, onClose, onSwitch }: { mode: "login" | "regis
       {mode === "register" ? <div className="space-y-5"><p>Clinician and patient registration will open after identity verification is ready.</p><Action secondary onClick={() => onSwitch("login")}>Administrator sign-in</Action></div>
       : <form onSubmit={submit} key={requiresRotation ? "rotate" : "login"} className="space-y-5">
         {!requiresRotation && <Field label="Administrator ID" name="login" autoComplete="username" required maxLength={128}/>}
-        <Field label={requiresRotation ? "Temporary password" : "Password"} name="password" type="password" autoComplete="current-password" required maxLength={256}/>
+        {!requiresRotation && <Field label="Password" name="password" type="password" autoComplete="current-password" required maxLength={256}/>}
         {requiresRotation && <Field label="New password" name="next" type="password" minLength={16} maxLength={256} autoComplete="new-password" required/>}
         {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
         <Action type="submit" disabled={busy} className="w-full">{busy ? "Working…" : requiresRotation ? "Change password" : "Sign in"}<Icon name="arrow" size={16}/></Action>
