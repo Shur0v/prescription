@@ -20,7 +20,7 @@ export function Testimonials() {
                   src="/images/original/shape-s-3.webp"
                   alt=""
                 />
-                <img className="shape" src="/images/original/shape-s-2.webp" alt="" />
+                <img className="shape" src="/images/prescriptions/feedback-sample.webp" alt="" />
               </div>
               <div className="rating-box">
                 <span className="rating">

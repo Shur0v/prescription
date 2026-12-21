@@ -25,70 +25,70 @@ export function Clients() {
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-2.webp"
+                      src="/images/prescriptions/partner-sample-1.webp"
                       alt=""
                     />
                   </div>
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-3.webp"
+                      src="/images/prescriptions/partner-sample-2.webp"
                       alt=""
                     />
                   </div>
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-4.webp"
+                      src="/images/prescriptions/partner-sample-3.webp"
                       alt=""
                     />
                   </div>
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-5.webp"
+                      src="/images/prescriptions/partner-sample-4.webp"
                       alt=""
                     />
                   </div>
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-6.webp"
+                      src="/images/prescriptions/partner-sample-5.webp"
                       alt=""
                     />
                   </div>
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-7.webp"
+                      src="/images/prescriptions/partner-sample-6.webp"
                       alt=""
                     />
                   </div>
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-8.webp"
+                      src="/images/prescriptions/partner-sample-7.webp"
                       alt=""
                     />
                   </div>
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-9.webp"
+                      src="/images/prescriptions/partner-sample-8.webp"
                       alt=""
                     />
                   </div>
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-10.webp"
+                      src="/images/prescriptions/partner-sample-9.webp"
                       alt=""
                     />
                   </div>
                   <div className="client-3-item">
                     <img
                       className="show-light"
-                      src="/images/original/brand-s-11.webp"
+                      src="/images/prescriptions/partner-sample-10.webp"
                       alt=""
                     />
                   </div>
@@ -104,7 +104,7 @@ export function Clients() {
             </div>
           </div>
           <div className="client-3-thumb parallax-view fade-anim">
-            <img src="/images/original/gallery-s-4.webp" alt="" data-speed="0.4" />
+            <img src="/images/prescriptions/template-gallery.webp" alt="" data-speed="0.4" />
           </div>
         </div>
       </div>

@@ -336,7 +336,7 @@ export function Services() {
           <div className="services-3-image-wrapper parallax-view fade-anim">
             <img
               className="w-100"
-              src="/images/original/gallery-s-3.webp"
+              src="/images/prescriptions/clinical-gallery.webp"
               alt=""
               data-speed="0.4"
             />
