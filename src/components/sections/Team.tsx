@@ -43,7 +43,7 @@ export function Team() {
                     data-detail="team"
                     aria-label="View project or team details"
                   >
-                    <img src="/images/prescriptions/team-sample-1.webp" alt="Sample prescription template" />
+                    <img src="/images/original/team-s-8.webp" alt="Cristian Vargas" />
                   </a>
                 </div>
                 <div className="content">
@@ -70,7 +70,7 @@ export function Team() {
                     data-detail="team"
                     aria-label="View project or team details"
                   >
-                    <img src="/images/prescriptions/team-sample-2.webp" alt="Sample prescription template" />
+                    <img src="/images/original/team-s-9.webp" alt="Joey Dello Russo" />
                   </a>
                 </div>
                 <div className="content">
@@ -103,7 +103,7 @@ export function Team() {
                     data-detail="team"
                     aria-label="View project or team details"
                   >
-                    <img src="/images/prescriptions/team-sample-3.webp" alt="Sample prescription template" />
+                    <img src="/images/original/team-s-10.webp" alt="Michelle Gasparov" />
                   </a>
                 </div>
                 <div className="content">
@@ -133,7 +133,7 @@ export function Team() {
                     data-detail="team"
                     aria-label="View project or team details"
                   >
-                    <img src="/images/prescriptions/team-sample-4.webp" alt="Sample prescription template" />
+                    <img src="/images/original/team-s-11.webp" alt="Bruno Larry Vargas" />
                   </a>
                 </div>
                 <div className="content">
@@ -163,7 +163,7 @@ export function Team() {
                     data-detail="team"
                     aria-label="View project or team details"
                   >
-                    <img src="/images/prescriptions/team-sample-5.webp" alt="Sample prescription template" />
+                    <img src="/images/original/team-s-12.webp" alt="Brandon Tailor" />
                   </a>
                 </div>
                 <div className="content">
@@ -196,7 +196,7 @@ export function Team() {
                     data-detail="team"
                     aria-label="View project or team details"
                   >
-                    <img src="/images/prescriptions/team-sample-6.webp" alt="Sample prescription template" />
+                    <img src="/images/original/team-s-13.webp" alt="Courtney Gayer" />
                   </a>
                 </div>
                 <div className="content">

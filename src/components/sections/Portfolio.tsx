@@ -83,7 +83,7 @@ export function Portfolio() {
                       data-detail="work"
                       aria-label="View project or team details"
                     >
-                      <img src="/images/prescriptions/portfolio-bangla.webp" alt="" />
+                      <img src="/images/original/project-s-9.webp" alt="" />
                     </a>
                   </div>
                 </div>
@@ -94,7 +94,7 @@ export function Portfolio() {
                       data-detail="work"
                       aria-label="View project or team details"
                     >
-                      <img src="/images/prescriptions/portfolio-cardiology.webp" alt="" />
+                      <img src="/images/original/project-s-11.webp" alt="" />
                     </a>
                   </div>
                 </div>
@@ -105,7 +105,7 @@ export function Portfolio() {
                       data-detail="work"
                       aria-label="View project or team details"
                     >
-                      <img src="/images/prescriptions/portfolio-neurology.webp" alt="" />
+                      <img src="/images/original/project-s-12.webp" alt="" />
                     </a>
                   </div>
                 </div>
@@ -116,7 +116,7 @@ export function Portfolio() {
                       data-detail="work"
                       aria-label="View project or team details"
                     >
-                      <img src="/images/prescriptions/portfolio-pediatric.webp" alt="" />
+                      <img src="/images/original/project-s-13.webp" alt="" />
                     </a>
                   </div>
                 </div>

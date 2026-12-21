@@ -73,8 +73,8 @@ export function Hero() {
           </div>
           <div className="hero-3-thumb parallax-view">
             <img
-              src="/images/prescriptions/hero.webp"
-              alt="Sample blue medical prescription template"
+              src="/images/original/gallery-s-2.webp"
+              alt="Abstract layered portrait"
               data-speed="0.5"
             />
           </div>
