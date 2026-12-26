@@ -75,11 +75,11 @@ export function Header() {
                           </a>
                         </div>
                         <h6>
-                          {"We are an award winning "}
+                          {"Your professional "}
                           <br />
-                          {" creative agency"}
+                          {" healthcare workspace"}
                         </h6>
-                        <span className="date">{"Estab: 2017"}</span>
+                        <span className="date">{"Clinical preview"}</span>
                       </div>
                       <div className="mobile-menu d-flex d-xl-none ">
                         <nav aria-label="Mobile navigation">
@@ -88,22 +88,22 @@ export function Header() {
                               <a href="#home">{"Home"}</a>
                             </li>
                             <li>
-                              <a href="#services">{"What we do"}</a>
+                              <a href="#services">{"Capabilities"}</a>
                             </li>
                             <li>
-                              <a href="#portfolio">{"Works"}</a>
+                              <a href="#portfolio">{"Templates"}</a>
                             </li>
                             <li>
-                              <a href="#about">{"Company"}</a>
+                              <a href="#about">{"About Prescribe"}</a>
                             </li>
                             <li>
-                              <a href="#team">{"Team"}</a>
+                              <a href="#team">{"Practice settings"}</a>
                             </li>
                             <li>
-                              <a href="#testimonials">{"Feedback"}</a>
+                              <a href="#testimonials">{"Clinical workflows"}</a>
                             </li>
                             <li>
-                              <a href="#contact">{"Contacts"}</a>
+                              <a href="#contact">{"Launch updates"}</a>
                             </li>
                           </ul>
                         </nav>
@@ -111,37 +111,37 @@ export function Header() {
                       <div className="offset-widget-box d-none d-xl-grid">
                         <div className="contact-meta">
                           <div className="contact-item">
-                            <h6 className="title">{"Social Media"}</h6>
+                            <h6 className="title">{"Your workspace"}</h6>
                             <ul className="socail-media">
                               <li>
-                                <a href="https://www.facebook.com/">
-                                  {"Facebook"}
+                                <a href="#about">
+                                  {"Overview"}
                                 </a>
                               </li>
                               <li>
-                                <a href="https://x.com/?lang=en">{"Twitter"}</a>
+                                <a href="#services">{"Clinical tools"}</a>
                               </li>
                               <li>
-                                <a href="https://www.linkedin.com/">
-                                  {"LinkedIn"}
+                                <a href="#team">
+                                  {"Practice settings"}
                                 </a>
                               </li>
                               <li>
-                                <a href="https://www.behance.net/">
-                                  {"Behance"}
+                                <a href="#portfolio">
+                                  {"Templates"}
                                 </a>
                               </li>
                               <li>
-                                <a href="https://dribbble.com/">{"Dribbble"}</a>
+                                <a href="#portfolio">{"Document design"}</a>
                               </li>
                               <li>
-                                <a href="https://www.instagram.com/">
-                                  {"Instagram"}
+                                <a href="#testimonials">
+                                  {"Care scenarios"}
                                 </a>
                               </li>
                               <li>
-                                <a href="https://www.youtube.com/">
-                                  {"YouTube"}
+                                <a href="#clients">
+                                  {"Connected care"}
                                 </a>
                               </li>
                             </ul>
@@ -153,43 +153,43 @@ export function Header() {
                                 <a href="#home">{"Home"}</a>
                               </li>
                               <li>
-                                <a href="#services">{"What we do"}</a>
+                                <a href="#services">{"Capabilities"}</a>
                               </li>
                               <li>
                                 <a href="#portfolio" data-detail="work">
-                                  {"Works"}
+                                  {"Templates"}
                                 </a>
                               </li>
                               <li>
-                                <a href="#about">{"Company"}</a>
+                                <a href="#about">{"About Prescribe"}</a>
                               </li>
                               <li>
-                                <a href="#portfolio">{"Element"}</a>
+                                <a href="#portfolio">{"Document design"}</a>
                               </li>
                               <li>
                                 <a href="#testimonials" data-detail="blog">
-                                  {"Blog"}
+                                  {"Care scenarios"}
                                 </a>
                               </li>
                               <li>
-                                <a href="#contact">{"Contacts"}</a>
+                                <a href="#contact">{"Launch updates"}</a>
                               </li>
                             </ul>
                           </div>
                         </div>
                         <div className="contact-info">
                           <div className="contact-info-item">
-                            <h6 className="title">{"Drop a line"}</h6>
-                            <a href="mailto:info@ravextheme.com">
-                              {"info@ravextheme.com"}
+                            <h6 className="title">{"Stay connected"}</h6>
+                            <a href="#contact">
+                              {"Get clinician updates"}
                             </a>
                           </div>
                           <div className="contact-info-item">
-                            <h6 className="title">{"Office"}</h6>
+                            <h6 className="title">{"Our focus"}</h6>
                             <h5 className="location">
-                              {"1772 Street Charleston, "}
+                              {"Professional healthcare, "}
                               <br />
-                              {" Sarbia"}
+                              {" Bangladesh first"}
                             </h5>
                           </div>
                         </div>

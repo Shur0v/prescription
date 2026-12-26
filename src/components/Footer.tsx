@@ -14,19 +14,19 @@ export function Footer() {
             </div>
             <ul className="footer-3-social ls-none">
               <li>
-                <a href="https://www.facebook.com/">{"Facebook"}</a>
+                <a href="#about">{"Overview"}</a>
               </li>
               <li>
-                <a href="https://x.com/?lang=en">{"Twitter"}</a>
+                <a href="#services">{"Tools"}</a>
               </li>
               <li>
-                <a href="https://dribbble.com/">{"Dribbble"}</a>
+                <a href="#portfolio">{"Templates"}</a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/">{"LinkedIn"}</a>
+                <a href="#team">{"Practice"}</a>
               </li>
               <li>
-                <a href="https://www.instagram.com/">{"Instagram"}</a>
+                <a href="#testimonials">{"Workflows"}</a>
               </li>
             </ul>
           </div>
@@ -34,9 +34,9 @@ export function Footer() {
             <div className="footer-3-subscription-text">
               <div className="text-wrapper">
                 <p className="text">
-                  {"Subscribe our newsletter "}
+                  {"Join the clinician launch "}
                   <br />
-                  {" and daily updates "}
+                  {" and receive updates "}
                 </p>
               </div>
             </div>

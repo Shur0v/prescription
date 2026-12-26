@@ -21,6 +21,17 @@ export function AuthDialog({ mode, onClose, onSwitch }: { mode: "login" | "regis
       setError("");
     }
   }, [mode]);
+  function openLaunchUpdates() {
+    onClose();
+    requestAnimationFrame(() => {
+      if (window.location.pathname !== "/") {
+        router.push("/#contact");
+        return;
+      }
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      document.querySelector<HTMLInputElement>("#contact input[type=email]")?.focus({ preventScroll: true });
+    });
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -46,10 +57,10 @@ export function AuthDialog({ mode, onClose, onSwitch }: { mode: "login" | "regis
     } catch (failure) { setError(failure instanceof Error ? failure.message : "Could not sign in."); }
     finally { setBusy(false); }
   }
-  return <Modal open={mode !== null} onClose={onClose} title={mode === "register" ? "Registration" : requiresRotation ? "Change your temporary password" : "Administrator sign-in"}>
+  return <Modal open={mode !== null} onClose={onClose} title={mode === "register" ? "Join Prescribe" : requiresRotation ? "Change your temporary password" : "Administrator sign-in"}>
     <div className="grid gap-8 sm:grid-cols-[.8fr_1fr]">
       <div className="flex flex-col justify-between rounded-[20px] bg-ink p-6 text-white"><div><Brand/><p className="mt-8 text-[38px] leading-[.95] tracking-[-.06em]">Your practice.<br/><span className="text-white/45">Beautifully<br/>connected.</span></p><p className="mt-5 text-sm leading-relaxed text-white/55">Write with ease. Make it yours. Keep every patient connected.</p></div></div>
-      {mode === "register" ? <div className="space-y-5"><p>Clinician and patient registration will open after identity verification is ready.</p><Action secondary onClick={() => onSwitch("login")}>Administrator sign-in</Action></div>
+      {mode === "register" ? <div className="space-y-5"><p>Verified clinician registration is planned for the clinical rollout. Join the launch list to receive updates about your professional workspace.</p><Action onClick={openLaunchUpdates}>Get clinician launch updates</Action><Action secondary onClick={() => onSwitch("login")}>Administrator sign-in</Action></div>
       : <form onSubmit={submit} key={requiresRotation ? "rotate" : "login"} className="space-y-5">
         {!requiresRotation && <Field label="Administrator ID" name="login" autoComplete="username" required maxLength={128}/>}
         {!requiresRotation && <Field label="Password" name="password" type="password" autoComplete="current-password" required maxLength={256}/>}

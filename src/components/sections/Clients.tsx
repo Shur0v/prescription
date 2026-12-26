@@ -8,15 +8,15 @@ export function Clients() {
             <div className="client-3-content">
               <div className="section-title-wrapper">
                 <div className="subtitle-wrapper">
-                  <span className="section-subtitle">{"Client & Partner"}</span>
+                  <span className="section-subtitle">{"Connected healthcare"}</span>
                 </div>
                 <div className="title-wrapper">
                   <h2 className="section-title font-bdogrotesk-regular-50">
-                    {"We help to brands growing "}
+                    {"Grow your own practice "}
                     <br />
-                    {" up and show their success "}
+                    {" and stay connected "}
                     <br />
-                    {" to the world"}
+                    {" with your patients"}
                   </h2>
                 </div>
               </div>
@@ -96,9 +96,9 @@ export function Clients() {
               </div>
               <div className="text-wrapper">
                 <p className="text">
-                  {"More than 250 top brands we "}
+                  {"Illustrative brand artwork. BloodNet delivery "}
                   <br />
-                  {" worked last 15 years"}
+                  {" and patient discovery planned."}
                 </p>
               </div>
             </div>

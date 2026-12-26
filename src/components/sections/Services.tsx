@@ -8,13 +8,13 @@ export function Services() {
             <div className="service-3-content fade-anim" data-direction="left">
               <div className="section-title-wrapper">
                 <div className="subtitle-wrapper">
-                  <span className="section-subtitle">{"Capability"}</span>
+                  <span className="section-subtitle">{"Capabilities"}</span>
                 </div>
                 <div className="title-wrapper">
                   <h2 className="section-title font-bdogrotesk-regular-50">
-                    {"Tailor-made "}
+                    {"Practice "}
                     <br />
-                    {" expertise"}
+                    {" essentials"}
                   </h2>
                 </div>
               </div>
@@ -26,7 +26,7 @@ export function Services() {
               <div className="service-3-text-wrapper">
                 <p className="text">
                   {
-                    "Take a look at this selection of our work. Design, Branding, Website, and Marketing. We help people name their businesses and products with memorable, standout names. "
+                    "Explore the workspace preview. Prescriptions, patient histories, clinic schedules, custom documents and follow-up tools, with your professional identity at the centre."
                   }
                 </p>
               </div>
@@ -34,8 +34,8 @@ export function Services() {
                 <a href="#services" className="rr-btn-plus">
                   <span className="icon">{"+"}</span>
                   <span className="btn-wrap">
-                    <span className="text-one">{"Explore services"}</span>
-                    <span className="text-two">{"Explore services"}</span>
+                    <span className="text-one">{"Explore features"}</span>
+                    <span className="text-two">{"Explore features"}</span>
                   </span>
                 </a>
               </div>
@@ -67,9 +67,9 @@ export function Services() {
                   </div>
                   <div className="content">
                     <h3 className="title">
-                      {"Interaction "}
+                      {"Digital "}
                       <br />
-                      {" Design"}
+                      {" prescriptions"}
                     </h3>
                     <span className="action-shape">{"+"}</span>
                   </div>
@@ -195,9 +195,9 @@ export function Services() {
                   </div>
                   <div className="content">
                     <h3 className="title">
-                      {"Website "}
+                      {"Patient "}
                       <br />
-                      {" Development"}
+                      {" history"}
                     </h3>
                     <span className="action-shape">{"+"}</span>
                   </div>
@@ -249,9 +249,9 @@ export function Services() {
                   </div>
                   <div className="content">
                     <h3 className="title">
-                      {"SaaS Product "}
+                      {"Clinic "}
                       <br />
-                      {" Design"}
+                      {" management"}
                     </h3>
                     <span className="action-shape">{"+"}</span>
                   </div>
@@ -281,9 +281,9 @@ export function Services() {
                   </div>
                   <div className="content">
                     <h3 className="title">
-                      {"Digital "}
+                      {"Custom "}
                       <br />
-                      {" Marketing"}
+                      {" documents"}
                     </h3>
                     <span className="action-shape">{"+"}</span>
                   </div>
@@ -323,9 +323,9 @@ export function Services() {
                   </div>
                   <div className="content">
                     <h3 className="title">
-                      {"Brand "}
+                      {"Follow-up "}
                       <br />
-                      {" Guidelines"}
+                      {" tools"}
                     </h3>
                     <span className="action-shape">{"+"}</span>
                   </div>

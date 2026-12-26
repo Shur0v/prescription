@@ -5,8 +5,8 @@ import "./original-landing.css";
 import { WorkspaceProvider } from "@/components/workspace/provider";
 
 export const metadata: Metadata = {
-  title: "Prescribe — Clinical workspace",
-  description: "A prescription workspace with a private BloodNet patient delivery workflow.",
+  title: "Prescribe — Professional healthcare workspace for doctors",
+  description: "Explore Prescribe, the professional healthcare workspace for doctors. Try digital prescription authoring, patient history, templates and practice management in the clinical preview.",
 };
 export const viewport: Viewport = { themeColor: "#FFD80C" };
 

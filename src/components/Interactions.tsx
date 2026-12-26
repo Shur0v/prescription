@@ -11,20 +11,40 @@ import { useModalFocus } from "./useModalFocus";
 import { Motion } from "./Motion";
 type Detail = { title: string; image?: string; text: string };
 const descriptions: Record<string, string> = {
-  "Interaction Design":
-    "We craft thoughtful interfaces and intuitive experiences, working closely with our senior designers and developers to bring your product to life.",
-  "Website Development":
-    "From concept to launch, we design and develop responsive websites that bring your brand to life on every screen.",
-  "SaaS Product Design":
-    "We help turn product concepts into clear, useful digital experiences through research, prototyping and interface design.",
-  "Digital Marketing":
-    "We help brands grow and show their success to the world with creative campaigns and memorable digital experiences.",
-  "Brand Guidelines":
-    "We build consistent visual identities and practical guidelines to keep your brand recognizable across every touchpoint.",
+  "Digital prescriptions":
+    "Explore the prescription writer: structured medicines, dosage, duration, instructions and follow-up notes, with a live document preview and PDF export.",
+  "Patient history":
+    "Bring a patient’s recorded profiles, prescriptions, observations and clinical history together in a searchable preview workspace. Live records depend on verified clinical access.",
+  "Clinic management":
+    "Explore a practice day with a clinic schedule, appointments, queue management and multiple practice locations using the synthetic preview.",
+  "Custom documents":
+    "Choose from four template layouts, adjust your professional details, branding, typography and paper size, then preview or export your own prescription document.",
+  "Follow-up tools":
+    "Keep follow-up tasks, recorded investigations and practice activity accessible in the workspace preview. Patient-facing reminders and connected delivery are planned for the verified rollout.",
+  "Solo practices":
+    "An independent doctor can explore a personal professional profile, reusable prescription templates and a searchable prescription library in the preview.",
+  "General practice":
+    "A general practitioner can explore everyday consultations, structured prescribing, observation history and follow-up planning in one workflow.",
+  "Specialist care":
+    "A specialist can explore keeping relevant clinical history, saved prescriptions, investigations and documented follow-ups together.",
+  "Clinic teams":
+    "Explore how a clinic team could organize schedules, a queue, multiple practices and a staff directory from the demonstration workspace.",
+  "Outpatient care":
+    "Explore a consultation from patient profile lookup through clear prescription writing, previewing the document and printing or exporting a PDF.",
+  "Multi-clinic care":
+    "Explore professional profile details, multiple clinic locations and practice schedules in the preview. Verified locations and patient access are planned for the clinical rollout.",
+  "Prescription design":
+    "Explore four customizable prescription layouts, with your professional name, clinic details, logo, colors, typography and signature options. The gallery imagery is illustrative design inspiration.",
+  "Practice workflows":
+    "Prescribe is designed for independent doctors, general practice, specialists and clinical teams. Explore how prescription authoring and practice organization fit into the daily clinical workflow.",
+  "Clinical workflows":
+    "These example scenarios show structured prescribing, return visits, professional documents and clinic organization. The imagery and logos are illustrative, and the current workspace uses synthetic data.",
 };
 export function Interactions({ children }: { children: ReactNode }) {
   const [detail, setDetail] = useState<Detail | null>(null);
   const [contact, setContact] = useState(false);
+  const [signupStatus, setSignupStatus] = useState("");
+  const [signupPending, setSignupPending] = useState(false);
   const [progress, setProgress] = useState(0);
   const modalRef = useRef<HTMLDivElement>(null);
   const open = Boolean(detail) || contact;
@@ -55,39 +75,43 @@ export function Interactions({ children }: { children: ReactNode }) {
         anchor.closest(".team-box-3, .service-box-3, .portfolio-3-item") ||
         anchor.querySelector(".service-box-3") ||
         anchor;
-      const title =
-        card
-          .querySelector(".name, .title")
-          ?.textContent?.replace(/\s+/g, " ")
-          .trim() ||
-        (anchor.dataset.detail === "work"
-          ? "Selected Work"
-          : anchor.textContent?.trim() || "Our expertise");
-      const post = card.querySelector(".post")?.textContent;
+      const cardTitle = card.querySelector(".name, .title")?.textContent?.replace(/\s+/g, " ").trim();
+      const detailTitles: Record<string, string> = {
+        work: "Prescription design",
+        practice: "Practice workflows",
+        blog: "Clinical workflows",
+      };
+      const title = cardTitle || detailTitles[anchor.dataset.detail] || "Clinical workflows";
       setDetail({
         title,
         image: card.querySelector("img")?.getAttribute("src") || undefined,
-        text:
-          descriptions[title] ||
-          (post
-            ? `${post}. Part of our talented and creative team. We work closely with our team of senior designers and developers to craft outstanding digital products.`
-            : "Design, Branding, Website, and Marketing. A selection of our creative work, crafted with full-service care."),
+        text: descriptions[title] || descriptions["Clinical workflows"],
       });
     } else if (anchor.getAttribute("href") === "#contact") {
       event.preventDefault();
+      setSignupStatus("");
       setContact(true);
     }
   }
-  function inquiry(event: FormEvent<HTMLFormElement>) {
+  async function inquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(
-      `Project inquiry from ${data.get("name")}`,
-    );
-    const body = encodeURIComponent(
-      `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`,
-    );
-    window.location.href = `mailto:info@ravextheme.com?subject=${subject}&body=${body}`;
+    const form = event.currentTarget;
+    setSignupPending(true);
+    setSignupStatus("");
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: new FormData(form).get("email") }),
+      });
+      const result = await response.json();
+      setSignupStatus(result.message || "Please try again.");
+      if (response.ok) form.reset();
+    } catch {
+      setSignupStatus("Could not save your email. Please try again.");
+    } finally {
+      setSignupPending(false);
+    }
   }
   return (
     <div onClick={click}>
@@ -156,26 +180,15 @@ export function Interactions({ children }: { children: ReactNode }) {
               ×
             </button>
             <h2 id="dialog-title" className="mb-6 pr-10 text-3xl">
-              {contact ? "Let’s work together" : detail?.title}
+              {contact ? "Clinician launch updates" : detail?.title}
             </h2>
             {contact ? (
               <form onSubmit={inquiry} className="grid gap-5">
                 <p className="text-base leading-relaxed">
-                  Tell us about your project. Send your inquiry to
-                  info@ravextheme.com using your email app.
+                  Register your interest in the Prescribe clinical rollout. We will save your email for clinician launch updates.
                 </p>
                 <label className="grid gap-2 text-base">
-                  Your name
-                  <input
-                    className="rounded-xl border border-black/20 p-3"
-                    name="name"
-                    autoComplete="name"
-                    required
-                    maxLength={100}
-                  />
-                </label>
-                <label className="grid gap-2 text-base">
-                  Your email
+                  Your professional email
                   <input
                     className="rounded-xl border border-black/20 p-3"
                     type="email"
@@ -185,21 +198,14 @@ export function Interactions({ children }: { children: ReactNode }) {
                     maxLength={254}
                   />
                 </label>
-                <label className="grid gap-2 text-base">
-                  About your project
-                  <textarea
-                    className="min-h-32 rounded-xl border border-black/20 p-3"
-                    name="message"
-                    required
-                    maxLength={4000}
-                  />
-                </label>
                 <button
                   type="submit"
+                  disabled={signupPending}
                   className="rounded-xl bg-[#ffd80c] px-6 py-4 text-base hover:bg-black hover:text-white"
                 >
-                  Open email app
+                  {signupPending ? "Saving…" : "Join the launch list"}
                 </button>
+                <p role="status" className={signupStatus ? "text-sm" : "sr-only"}>{signupStatus}</p>
               </form>
             ) : (
               <>
@@ -215,10 +221,11 @@ export function Interactions({ children }: { children: ReactNode }) {
                   className="mt-6 rounded-xl bg-[#ffd80c] px-6 py-4 text-base"
                   onClick={() => {
                     setDetail(null);
+                    setSignupStatus("");
                     setContact(true);
                   }}
                 >
-                  Discuss a project
+                  Get clinician updates
                 </button>
               </>
             )}

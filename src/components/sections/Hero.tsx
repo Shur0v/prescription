@@ -11,9 +11,9 @@ export function Hero() {
                   <a href="#about">
                     {" Prescribe "}
                     <br />
-                    {" 1772 Street Charleston, "}
+                    {" Healthcare for doctors "}
                     <br />
-                    {" Sarbia "}
+                    {" Clinical preview "}
                     <span className="icon">
                       <img
                         className="first show-light"
@@ -30,8 +30,8 @@ export function Hero() {
                 </span>
               </div>
               <div className="title-wrapper">
-                <h1 className="section-title fade-anim">
-                  <span>{"We"}</span>
+                <h1 className="section-title fade-anim" aria-label="Your practice. Your patients. Connected.">
+                  <span>{"Your"}</span>
                   <video
                     className="hero-video"
                     loop={true}
@@ -41,20 +41,20 @@ export function Hero() {
                   >
                     <source src="/video/reel-teaser.mp4" type="video/mp4" />
                   </video>
-                  {"design "}
+                  {"practice. "}
                   <br />
-                  {" develop "}
-                  <span>{"and"}</span>
+                  {"Your "}
+                  <span>{"patients. "}</span>
                   <br />
-                  {" build"}
+                  {"Connected."}
                 </h1>
               </div>
             </div>
             <div className="btn-wrapper fade-anim">
               <a href="#register" className="rr-btn">
                 <span className="btn-wrap">
-                  <span className="text-one">{"Register"}</span>
-                  <span className="text-two">{"Register"}</span>
+                  <span className="text-one">{"Join Prescribe"}</span>
+                  <span className="text-two">{"Join Prescribe"}</span>
                 </span>
               </a>
             </div>
@@ -62,11 +62,11 @@ export function Hero() {
               <ul>
                 <li>{"© 2026"}</li>
                 <li>
-                  <span>{"An"}</span>
-                  {" award winning creative "}
+                  <span>{"A"}</span>
+                  {" professional workspace "}
                   <br />
-                  {" agency "}
-                  <span>{"in Sarbia"}</span>
+                  {" for "}
+                  <span>{"doctors"}</span>
                 </li>
               </ul>
             </div>

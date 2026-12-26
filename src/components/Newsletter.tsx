@@ -18,7 +18,7 @@ export function Newsletter() {
       setStatus(result.message);
       if (response.ok) form.reset();
     } catch {
-      setStatus("Could not save your subscription. Please try again.");
+      setStatus("Could not save your email. Please try again.");
     } finally {
       setPending(false);
     }
@@ -30,7 +30,7 @@ export function Newsletter() {
           type="email"
           name="email"
           aria-label="Email address"
-          placeholder="Type your email"
+          placeholder="Your professional email"
           required
           maxLength={254}
         />
@@ -38,7 +38,7 @@ export function Newsletter() {
           disabled={pending}
           type="submit"
           className="subscribe-btn"
-          aria-label="Subscribe to newsletter"
+          aria-label="Sign up for clinician launch updates"
         >
           <span className="icon">
             <img className="first" src="/images/original/icon-s-14.webp" alt="" />

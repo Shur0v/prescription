@@ -11,25 +11,25 @@ export function Team() {
             <div className="team-3-content">
               <div className="section-title-wrapper">
                 <div className="subtitle-wrapper">
-                  <span className="section-subtitle">{"The team"}</span>
+                  <span className="section-subtitle">{"Practice settings"}</span>
                 </div>
                 <div className="title-wrapper">
                   <h2 className="section-title font-bdogrotesk-regular-50">
-                    {"Our talented "}
+                    {"Built for "}
                     <br />
-                    {" and creative "}
+                    {" every medical "}
                     <br />
-                    {" team"}
+                    {" practice"}
                   </h2>
                 </div>
               </div>
             </div>
             <div className="team-3-btn-wrapper">
-              <a href="#team" className="rr-btn-plus">
+              <a href="#team" data-detail="practice" className="rr-btn-plus">
                 <span className="icon">{"+"}</span>
                 <span className="btn-wrap">
-                  <span className="text-one">{"Explore the team"}</span>
-                  <span className="text-two">{"Explore the team"}</span>
+                  <span className="text-one">{"Explore workflows"}</span>
+                  <span className="text-two">{"Explore workflows"}</span>
                 </span>
               </a>
             </div>
@@ -41,25 +41,25 @@ export function Team() {
                   <a
                     href="#portfolio"
                     data-detail="team"
-                    aria-label="View project or team details"
+                    aria-label="Explore this practice workflow"
                   >
-                    <img src="/images/original/team-s-8.webp" alt="Cristian Vargas" />
+                    <img src="/images/original/team-s-8.webp" alt="Illustrative portrait" />
                   </a>
                 </div>
                 <div className="content">
                   <h3 className="name">
                     <a href="#portfolio" data-detail="team">
-                      {"Cristian Vargas"}
+                      {"Solo practices"}
                     </a>
                   </h3>
-                  <span className="post">{"CEO & Founder"}</span>
+                  <span className="post">{"Example · professional identity"}</span>
                 </div>
                 <div className="social-links">
-                  <a href="https://www.facebook.com/">
-                    <span aria-hidden="true">f</span>
+                  <a href="#services" aria-label="Explore clinical tools">
+                    <span aria-hidden="true">+</span>
                   </a>
-                  <a href="https://www.behance.net/">
-                    <span aria-hidden="true">Bē</span>
+                  <a href="#clients" aria-label="Explore connected healthcare">
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -68,31 +68,31 @@ export function Team() {
                   <a
                     href="#portfolio"
                     data-detail="team"
-                    aria-label="View project or team details"
+                    aria-label="Explore this practice workflow"
                   >
-                    <img src="/images/original/team-s-9.webp" alt="Joey Dello Russo" />
+                    <img src="/images/original/team-s-9.webp" alt="Illustrative portrait" />
                   </a>
                 </div>
                 <div className="content">
                   <h3 className="name">
                     <a href="#portfolio" data-detail="team">
-                      {"Joey Dello Russo"}
+                      {"General practice"}
                     </a>
                   </h3>
-                  <span className="post">{"Lead Designer"}</span>
+                  <span className="post">{"Example · everyday care"}</span>
                 </div>
                 <div className="social-links">
-                  <a href="https://www.facebook.com/">
-                    <span aria-hidden="true">f</span>
+                  <a href="#services" aria-label="Explore clinical tools">
+                    <span aria-hidden="true">+</span>
                   </a>
-                  <a href="https://dribbble.com/">
+                  <a href="#portfolio" aria-label="Explore document design">
                     <span aria-hidden="true">◉</span>
                   </a>
-                  <a href="https://www.instagram.com/">
+                  <a href="#testimonials" aria-label="Explore care scenarios">
                     <span aria-hidden="true">◎</span>
                   </a>
-                  <a href="https://www.behance.net/">
-                    <span aria-hidden="true">Bē</span>
+                  <a href="#clients" aria-label="Explore connected healthcare">
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -101,28 +101,28 @@ export function Team() {
                   <a
                     href="#portfolio"
                     data-detail="team"
-                    aria-label="View project or team details"
+                    aria-label="Explore this practice workflow"
                   >
-                    <img src="/images/original/team-s-10.webp" alt="Michelle Gasparov" />
+                    <img src="/images/original/team-s-10.webp" alt="Illustrative portrait" />
                   </a>
                 </div>
                 <div className="content">
                   <h3 className="name">
                     <a href="#portfolio" data-detail="team">
-                      {"Michelle Gasparov"}
+                      {"Specialist care"}
                     </a>
                   </h3>
-                  <span className="post">{"Lead Developer"}</span>
+                  <span className="post">{"Example · clinical history"}</span>
                 </div>
                 <div className="social-links">
-                  <a href="https://dribbble.com/">
+                  <a href="#portfolio" aria-label="Explore document design">
                     <span aria-hidden="true">◉</span>
                   </a>
-                  <a href="https://www.instagram.com/">
+                  <a href="#testimonials" aria-label="Explore care scenarios">
                     <span aria-hidden="true">◎</span>
                   </a>
-                  <a href="https://www.behance.net/">
-                    <span aria-hidden="true">Bē</span>
+                  <a href="#clients" aria-label="Explore connected healthcare">
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -131,28 +131,28 @@ export function Team() {
                   <a
                     href="#portfolio"
                     data-detail="team"
-                    aria-label="View project or team details"
+                    aria-label="Explore this practice workflow"
                   >
-                    <img src="/images/original/team-s-11.webp" alt="Bruno Larry Vargas" />
+                    <img src="/images/original/team-s-11.webp" alt="Illustrative portrait" />
                   </a>
                 </div>
                 <div className="content">
                   <h3 className="name">
                     <a href="#portfolio" data-detail="team">
-                      {"Bruno Larry Vargas"}
+                      {"Clinic teams"}
                     </a>
                   </h3>
-                  <span className="post">{"Admin & HR"}</span>
+                  <span className="post">{"Example · clinic operations"}</span>
                 </div>
                 <div className="social-links">
-                  <a href="https://www.facebook.com/">
-                    <span aria-hidden="true">f</span>
+                  <a href="#services" aria-label="Explore clinical tools">
+                    <span aria-hidden="true">+</span>
                   </a>
-                  <a href="https://dribbble.com/">
+                  <a href="#portfolio" aria-label="Explore document design">
                     <span aria-hidden="true">◉</span>
                   </a>
-                  <a href="https://www.behance.net/">
-                    <span aria-hidden="true">Bē</span>
+                  <a href="#clients" aria-label="Explore connected healthcare">
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -161,31 +161,31 @@ export function Team() {
                   <a
                     href="#portfolio"
                     data-detail="team"
-                    aria-label="View project or team details"
+                    aria-label="Explore this practice workflow"
                   >
-                    <img src="/images/original/team-s-12.webp" alt="Brandon Tailor" />
+                    <img src="/images/original/team-s-12.webp" alt="Illustrative portrait" />
                   </a>
                 </div>
                 <div className="content">
                   <h3 className="name">
                     <a href="#portfolio" data-detail="team">
-                      {"Brandon Tailor"}
+                      {"Outpatient care"}
                     </a>
                   </h3>
-                  <span className="post">{"WP Developer"}</span>
+                  <span className="post">{"Example · prescriptions"}</span>
                 </div>
                 <div className="social-links">
-                  <a href="https://www.facebook.com/">
-                    <span aria-hidden="true">f</span>
+                  <a href="#services" aria-label="Explore clinical tools">
+                    <span aria-hidden="true">+</span>
                   </a>
-                  <a href="https://dribbble.com/">
+                  <a href="#portfolio" aria-label="Explore document design">
                     <span aria-hidden="true">◉</span>
                   </a>
-                  <a href="https://www.instagram.com/">
+                  <a href="#testimonials" aria-label="Explore care scenarios">
                     <span aria-hidden="true">◎</span>
                   </a>
-                  <a href="https://www.behance.net/">
-                    <span aria-hidden="true">Bē</span>
+                  <a href="#clients" aria-label="Explore connected healthcare">
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
@@ -194,24 +194,24 @@ export function Team() {
                   <a
                     href="#portfolio"
                     data-detail="team"
-                    aria-label="View project or team details"
+                    aria-label="Explore this practice workflow"
                   >
-                    <img src="/images/original/team-s-13.webp" alt="Courtney Gayer" />
+                    <img src="/images/original/team-s-13.webp" alt="Illustrative portrait" />
                   </a>
                 </div>
                 <div className="content">
                   <h3 className="name">
                     <a href="#portfolio" data-detail="team">
-                      {"Courtney Gayer"}
+                      {"Multi-clinic care"}
                     </a>
                   </h3>
-                  <span className="post">{"Head of Marketing"}</span>
+                  <span className="post">{"Example · multiple locations"}</span>
                 </div>
                 <div className="social-links">
-                  <a href="https://www.facebook.com/">
-                    <span aria-hidden="true">f</span>
+                  <a href="#services" aria-label="Explore clinical tools">
+                    <span aria-hidden="true">+</span>
                   </a>
-                  <a href="https://dribbble.com/">
+                  <a href="#portfolio" aria-label="Explore document design">
                     <span aria-hidden="true">◉</span>
                   </a>
                 </div>

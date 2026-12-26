@@ -37,8 +37,8 @@ export function Carousel({
         nextEl: `.${prefix}-button-next`,
       }}
       a11y={{
-        prevSlideMessage: `Previous ${kind === "portfolio" ? "project" : "testimonial"}`,
-        nextSlideMessage: `Next ${kind === "portfolio" ? "project" : "testimonial"}`,
+        prevSlideMessage: `Previous ${kind === "portfolio" ? "design example" : "clinical scenario"}`,
+        nextSlideMessage: `Next ${kind === "portfolio" ? "design example" : "clinical scenario"}`,
       }}
     >
       {loopSlides.map((child, index) => (

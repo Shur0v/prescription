@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     const directory = process.env.NEWSLETTER_DATA_DIR || path.join(process.cwd(), "data");
     await mkdir(directory, { recursive: true });
     await appendFile(path.join(directory, "newsletter.ndjson"), JSON.stringify({ email, subscribedAt: new Date().toISOString() }) + "\n", { mode: 0o600 });
-    return NextResponse.json({ message: "Thank you! Your email has been saved for our newsletter." });
+    return NextResponse.json({ message: "Thank you! Your email has been saved for clinician launch updates." });
   } catch {
     return NextResponse.json({ message: "We couldn’t save your email. Please try again later." }, { status: 500 });
   }

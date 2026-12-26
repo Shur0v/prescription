@@ -11,7 +11,7 @@ export function Testimonials() {
             <div className="testimonial-3-content">
               <div className="section-title-wrapper">
                 <div className="subtitle-wrapper">
-                  <span className="section-subtitle">{"Feedback"}</span>
+                  <span className="section-subtitle">{"Clinical workflows"}</span>
                 </div>
               </div>
               <div className="circle-text">
@@ -24,16 +24,16 @@ export function Testimonials() {
               </div>
               <div className="rating-box">
                 <span className="rating">
-                  {"4.9"}
+                  {"4"}
                   <span className="icon">
                     <span aria-hidden="true">★</span>
                   </span>
                 </span>
                 <p className="text">
-                  {"Based on "}
-                  <span>{"24 reviews"}</span>
+                  {"Example "}
+                  <span>{"workflows"}</span>
                   <br />
-                  {" on Clutch"}
+                  {" · illustrative artwork"}
                 </p>
               </div>
             </div>
@@ -41,7 +41,7 @@ export function Testimonials() {
               <button
                 className="testimonial-3-button testimonial-3-button-prev"
                 type="button"
-                aria-label="Previous testimonial"
+                aria-label="Previous clinical scenario"
               >
                 <svg
                   width="15"
@@ -61,7 +61,7 @@ export function Testimonials() {
               <button
                 className="testimonial-3-button testimonial-3-button-next"
                 type="button"
-                aria-label="Next testimonial"
+                aria-label="Next clinical scenario"
               >
                 <svg
                   width="15"
@@ -98,14 +98,14 @@ export function Testimonials() {
                     <div className="text-wrapper">
                       <p className="text">
                         {
-                          "Their services in a systematic pursuit of excellence. Prescribe team work hard to exceed my expectations & deliver the best results. Our rigor and attention to detail ensure high standards and your complete satisfaction."
+                          "Start a consultation with the patient's profile and review the recorded history. Write a structured prescription with dosage, duration and instructions, then prepare a clear PDF for the patient. Save the document in your searchable library."
                         }
                       </p>
                     </div>
                     <div className="author">
                       <div className="meta">
-                        <h3 className="name">{"Kallam D. Michelle"}</h3>
-                        <span className="post">{"CEO, Khanda"}</span>
+                        <h3 className="name">{"A routine visit"}</h3>
+                        <span className="post">{"Example · prescribing"}</span>
                       </div>
                       <div className="brand">
                         <img
@@ -129,14 +129,14 @@ export function Testimonials() {
                     <div className="text-wrapper">
                       <p className="text">
                         {
-                          "I cannot express how much I loved this product! From the moment it arrived, it exceeded every expectation I had. The packaging was secure and elegant, and the quality was immediately apparent. After using it for several weeks, I’ve noticed a significant improvement in my daily routine."
+                          "For a patient returning to your practice, bring their recorded information together. Refer to previous prescriptions and observations, note new clinical findings, and plan the next follow-up from the same workspace."
                         }
                       </p>
                     </div>
                     <div className="author">
                       <div className="meta">
-                        <h3 className="name">{"Rachel Bennett"}</h3>
-                        <span className="post">{"CTO, FutureSync"}</span>
+                        <h3 className="name">{"A return visit"}</h3>
+                        <span className="post">{"Example · patient history"}</span>
                       </div>
                       <div className="brand">
                         <img
@@ -160,14 +160,14 @@ export function Testimonials() {
                     <div className="text-wrapper">
                       <p className="text">
                         {
-                          "They was one of the best decisions we made for our startup. They didn’t just develop our app; they refined our concept, improved the user experience, and delivered a flawless product. "
+                          "Personalize a prescription with your professional name, practice details and preferred layout. Preview it as you write, then save or print a document that reflects your medical practice."
                         }
                       </p>
                     </div>
                     <div className="author">
                       <div className="meta">
-                        <h3 className="name">{"Emily Carter"}</h3>
-                        <span className="post">{"Director at Softakey"}</span>
+                        <h3 className="name">{"Your own document"}</h3>
+                        <span className="post">{"Example · document design"}</span>
                       </div>
                       <div className="brand">
                         <img
@@ -191,14 +191,14 @@ export function Testimonials() {
                     <div className="text-wrapper">
                       <p className="text">
                         {
-                          "We came to Prescribe with a rough idea of what we needed, and they turned it into a fully functional, user-friendly platform that exceeded our expectations. Their team was proactive, detail-oriented, and always open to feedback, ensuring that every feature aligned perfectly with our business goals. Thanks to the lovely team!"
+                          "Plan consultations across approved practice locations and keep appointments, clinic queues and follow-up tasks organized. As verified clinician access and BloodNet delivery roll out, patients can receive prescriptions in their private profiles."
                         }
                       </p>
                     </div>
                     <div className="author">
                       <div className="meta">
-                        <h3 className="name">{"Cristian V. Jonathan"}</h3>
-                        <span className="post">{"CEO of Kodal Creative"}</span>
+                        <h3 className="name">{"A connected clinic"}</h3>
+                        <span className="post">{"Example · planned connected care"}</span>
                       </div>
                       <div className="brand">
                         <img

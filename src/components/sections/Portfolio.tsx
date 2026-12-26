@@ -8,13 +8,13 @@ export function Portfolio() {
             <div className="portfolio-3-content">
               <div className="section-title-wrapper">
                 <div className="subtitle-wrapper">
-                  <span className="section-subtitle">{"Portfolio"}</span>
+                  <span className="section-subtitle">{"Design inspiration"}</span>
                 </div>
                 <div className="title-wrapper">
                   <h2 className="section-title font-bdogrotesk-regular-50">
-                    {"Selected "}
+                    {"Your "}
                     <br />
-                    {" Work"}
+                    {" template"}
                   </h2>
                 </div>
               </div>
@@ -24,7 +24,7 @@ export function Portfolio() {
                 <button
                   className="portfolio-3-button portfolio-3-button-prev"
                   type="button"
-                  aria-label="Previous project"
+                  aria-label="Previous design example"
                 >
                   <svg
                     width="15"
@@ -44,7 +44,7 @@ export function Portfolio() {
                 <button
                   className="portfolio-3-button portfolio-3-button-next"
                   type="button"
-                  aria-label="Next project"
+                  aria-label="Next design example"
                 >
                   <svg
                     width="15"
@@ -63,11 +63,11 @@ export function Portfolio() {
                 </button>
               </div>
               <div className="portfolio-3-btn-wrapper">
-                <a href="#portfolio" className="rr-btn-plus">
+                <a href="#portfolio" data-detail="work" className="rr-btn-plus">
                   <span className="icon">{"+"}</span>
                   <span className="btn-wrap">
-                    <span className="text-one">{"Browse all work"}</span>
-                    <span className="text-two">{"Browse all work"}</span>
+                    <span className="text-one">{"Explore templates"}</span>
+                    <span className="text-two">{"Explore templates"}</span>
                   </span>
                 </a>
               </div>
@@ -81,7 +81,7 @@ export function Portfolio() {
                     <a
                       href="#portfolio"
                       data-detail="work"
-                      aria-label="View project or team details"
+                      aria-label="View prescription design inspiration"
                     >
                       <img src="/images/original/project-s-9.webp" alt="" />
                     </a>
@@ -92,7 +92,7 @@ export function Portfolio() {
                     <a
                       href="#portfolio"
                       data-detail="work"
-                      aria-label="View project or team details"
+                      aria-label="View prescription design inspiration"
                     >
                       <img src="/images/original/project-s-11.webp" alt="" />
                     </a>
@@ -103,7 +103,7 @@ export function Portfolio() {
                     <a
                       href="#portfolio"
                       data-detail="work"
-                      aria-label="View project or team details"
+                      aria-label="View prescription design inspiration"
                     >
                       <img src="/images/original/project-s-12.webp" alt="" />
                     </a>
@@ -114,7 +114,7 @@ export function Portfolio() {
                     <a
                       href="#portfolio"
                       data-detail="work"
-                      aria-label="View project or team details"
+                      aria-label="View prescription design inspiration"
                     >
                       <img src="/images/original/project-s-13.webp" alt="" />
                     </a>
